@@ -1,0 +1,15 @@
+# Build output
+*.exe
+*.o
+FloodEscape
+
+# IDE files
+*.cbp
+*.layout
+*.depend
+bin/
+obj/
+.vscode/
+
+# Saved game data
+highscore.txt
