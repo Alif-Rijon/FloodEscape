@@ -1,24 +1,45 @@
-/*
- * highscore.cpp  --  Owner: MD Rijon Sikder
- * Saves the best score to highscore.txt.
- * Steps: Group Work Guide, Section 7 Step 6.
- */
 #include "common.h"
 
-// ID: SAVE-01
-// Read highScore from highscore.txt (0 if the file does not exist).
 void loadHighScore()
 {
+    FILE* file = fopen("highscore.txt", "r");
+    if (file == NULL)
+    {
+        highScore = 0;
+        return;
+    }
+
+    if (fscanf(file, "%d", &highScore) != 1)
+    {
+        highScore = 0;
+    }
+    fclose(file);
 }
 
-// ID: SAVE-02
-// Write highScore to highscore.txt.
+
 void saveHighScore()
 {
+    FILE* file = fopen("highscore.txt", "w");
+    if (file == NULL)
+    {
+        return;
+    }
+
+    fprintf(file, "%d\n", highScore);
+    fclose(file);
 }
 
-// ID: SAVE-03
-// Call when a run ends: update highScore and newHighScore.
+
 void submitScore()
 {
+    if (player.score > highScore)
+    {
+        highScore = player.score;
+        newHighScore = true;
+        saveHighScore();
+    }
+    else
+    {
+        newHighScore = false;
+    }
 }
