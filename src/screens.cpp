@@ -318,6 +318,7 @@ void drawInstructions()
 // Game Screens
 
 // Draws main menu
+// ID: OBJ-22
 void drawMenuScreen()
 {
     if (showInstructions)
@@ -358,6 +359,7 @@ void drawMenuScreen()
 }
 
 // Draws pause screen
+// ID: OBJ-26
 void drawPause()
 {
     drawDarkLayer(0, 0, 0, 0.55f);
@@ -368,6 +370,7 @@ void drawPause()
 }
 
 // Draws level completion screen
+// ID: OBJ-23
 void drawLevelComplete()
 {
     drawDarkLayer(0, 0.05f, 0.1f, 0.6f);
@@ -393,6 +396,7 @@ void drawLevelComplete()
 }
 
 // Draws game over screen
+// ID: OBJ-24
 void drawGameOver()
 {
     drawDarkLayer(0.25f, 0, 0, 0.65f);
@@ -420,6 +424,7 @@ void drawVictoryHelicopter(float x, float y, float rotorAngle)
 {
     glPushMatrix();
     glTranslatef(x, y, 0);
+    glScalef(-1, 1, 1);         // mirror: the nose faces right (the way it flies)
 
     glColor3f(0.85f, 0.2f, 0.2f);
     drawRect(20, 2, 55, 8);
@@ -441,6 +446,7 @@ void drawVictoryHelicopter(float x, float y, float rotorAngle)
 }
 
 // Draws victory screen
+// ID: OBJ-25
 void drawVictory()
 {
     glBegin(GL_QUADS);
@@ -491,6 +497,7 @@ void drawVictory()
 // Mouse Controls
 
 // Handles menu button clicks
+// ID: ANI-04
 void mouseClick(int button, int state, int x, int y)
 {
     if (button != GLUT_LEFT_BUTTON || state != GLUT_DOWN)
@@ -518,6 +525,7 @@ void mouseClick(int button, int state, int x, int y)
 }
 
 // Updates mouse position for hover effect
+// ID: ANI-05
 void mouseMotion(int x, int y)
 {
     mouseX = x * WIN_W / glutGet(GLUT_WINDOW_WIDTH);

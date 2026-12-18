@@ -20,6 +20,7 @@ void drawLimb(float topX, float topY, float w, float h, float angle)
 
 
 // Draws the player character
+// ID: OBJ-09
 void drawPlayer()
 {
     // Damage blinking effect
@@ -92,6 +93,7 @@ void drawPlayer()
 
 
 // Handles player movement and physics
+// ID: ANI-06
 void updatePlayer()
 {
     // Coyote time
@@ -192,6 +194,7 @@ void updatePlayer()
 
 
 // Updates the damage protection timer
+// ID: ANI-21
 void updatePlayerDamage()
 {
     if (player.invulnTimer > 0)

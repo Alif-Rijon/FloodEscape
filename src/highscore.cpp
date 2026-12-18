@@ -1,5 +1,6 @@
 #include "common.h"
 
+// ID: SAVE-01
 void loadHighScore()
 {
     FILE* file = fopen("highscore.txt", "r");
@@ -17,6 +18,7 @@ void loadHighScore()
 }
 
 
+// ID: SAVE-02
 void saveHighScore()
 {
     FILE* file = fopen("highscore.txt", "w");
@@ -30,6 +32,7 @@ void saveHighScore()
 }
 
 
+// ID: SAVE-03
 void submitScore()
 {
     if (player.score > highScore)

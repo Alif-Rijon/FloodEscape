@@ -53,7 +53,12 @@ void keyboardDown(unsigned char key, int x, int y)
     {
         if (gameState == STATE_PLAYING || gameState == STATE_GAME_OVER)
         {
+            if (player.lives <= 0)
+            {
+                player.lives = START_LIVES;   // full lives again after game over
+            }
             resetLevel(currentLevel);
+            changeGameState(STATE_PLAYING);   // leave the game over screen
         }
     }
 

@@ -64,6 +64,7 @@ float randomBetween(float a, float b)
 
 
 // Spawns particles
+// ID: EFX-01
 void spawnParticles(float x, float y, int type, int count)
 {
     for (int i = 0; i < count; i++)
@@ -92,6 +93,7 @@ void spawnParticles(float x, float y, int type, int count)
 
 
 // Adds floating score text
+// ID: EFX-02
 void addScorePopup(float x, float y, const char* text)
 {
     if (popupCount >= MAX_POPUPS)
@@ -116,6 +118,7 @@ void addScorePopup(float x, float y, const char* text)
 
 
 // Controls screen shake
+// ID: EFX-03
 void triggerShake(int frames, float magnitude)
 {
     shakeTimer = frames;
@@ -124,6 +127,7 @@ void triggerShake(int frames, float magnitude)
 
 
 // Starts screen fade
+// ID: EFX-04
 void startFade()
 {
     fadeAlpha = 1.0f;
@@ -131,6 +135,7 @@ void startFade()
 
 
 // Applies screen shake
+// ID: EFX-05
 void applyScreenShake()
 {
     glTranslatef(shakeX, shakeY, 0);
@@ -138,6 +143,7 @@ void applyScreenShake()
 
 
 // Draws particles
+// ID: OBJ-27
 void drawParticles()
 {
     for (int i = 0; i < particleCount; i++)
@@ -178,6 +184,7 @@ void drawParticles()
 
 
 // Draws score popups
+// ID: OBJ-28
 void drawScorePopups()
 {
     for (int i = 0; i < popupCount; i++)
@@ -190,6 +197,7 @@ void drawScorePopups()
 
 
 // Draws lightning
+// ID: OBJ-29
 void drawLightning()
 {
     if (skyFlash > 0)
@@ -219,6 +227,7 @@ void drawLightning()
 
 
 // Draws the mini-map
+// ID: OBJ-30
 void drawMiniMap()
 {
     float s = 1.0f / 16;
@@ -277,6 +286,7 @@ void drawMiniMap()
 
 
 // Draws fade and damage flash
+// ID: OBJ-31
 void drawFade()
 {
     if (fadeAlpha > 0)
@@ -293,6 +303,7 @@ void drawFade()
 
 
 // Updates particle movement
+// ID: ANI-22
 void updateParticles()
 {
     for (int i = 0; i < particleCount; i++)
@@ -317,6 +328,7 @@ void updateParticles()
 
 
 // Updates score popups
+// ID: ANI-23
 void updateScorePopups()
 {
     for (int i = 0; i < popupCount; i++)
@@ -335,6 +347,7 @@ void updateScorePopups()
 
 
 // Updates lightning
+// ID: ANI-24
 void updateLightning()
 {
     if (boltLife > 0) boltLife--;
@@ -366,6 +379,7 @@ void updateLightning()
 
 
 // Updates fade and flash
+// ID: ANI-25
 void updateFade()
 {
     if (fadeAlpha > 0) fadeAlpha = fadeAlpha - 0.04f;
@@ -376,6 +390,7 @@ void updateFade()
 
 
 // Updates screen shake
+// ID: ANI-26
 void updateScreenShake()
 {
     if (shakeTimer > 0)
@@ -393,6 +408,7 @@ void updateScreenShake()
 
 
 // Detects game events and triggers effects
+// ID: ANI-27
 void detectGameEvents()
 {
     if (player.supplies > lastSupplies)

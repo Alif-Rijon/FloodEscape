@@ -141,6 +141,7 @@ void initEnvironment()
     }
 }
 
+// ID: OBJ-01
 void drawSky()
 {
     EnvColor top, bottom;
@@ -174,6 +175,7 @@ void drawSky()
     }
 }
 
+// ID: OBJ-02
 void drawSunMoon()
 {
     envEnableBlend();
@@ -217,6 +219,7 @@ void drawSunMoon()
     }
 }
 
+// ID: OBJ-03
 void drawClouds()
 {
     EnvColor white = envPalette(envRGB(1.00f, 1.00f, 1.00f),
@@ -253,6 +256,7 @@ void drawClouds()
     }
 }
 
+// ID: OBJ-04
 void drawSkyline()
 {
     envBuildSkyline();
@@ -312,6 +316,7 @@ void drawSkyline()
     }
 }
 
+// ID: OBJ-05
 void drawBuildings()
 {
     envEnableBlend();
@@ -373,6 +378,7 @@ void drawBuildings()
     }
 }
 
+// ID: OBJ-08
 void drawRooftopProps()
 {
     envEnableBlend();
@@ -440,6 +446,7 @@ void drawRooftopProps()
     }
 }
 
+// ID: OBJ-10
 void drawWater()
 {
     if (water.level + 8.0f < camY) return;
@@ -467,6 +474,7 @@ void drawWater()
     glEnd();
 }
 
+// ID: OBJ-11
 void drawWaves()
 {
     if (water.level + 12.0f < camY) return;
@@ -505,6 +513,7 @@ void drawWaves()
     }
 }
 
+// ID: OBJ-12
 void drawRain()
 {
     envEnableBlend();
@@ -525,12 +534,14 @@ void drawRain()
     }
 }
 
+// ID: ANI-08
 void updateWater()
 {
     if (water.level < (float)WORLD_H)
         water.level += water.speed;
 }
 
+// ID: ANI-09
 void animateWaves()
 {
     water.wavePhase += 0.1f;
@@ -538,6 +549,7 @@ void animateWaves()
         water.wavePhase -= 2.0f * ENV_PI;
 }
 
+// ID: ANI-12
 void updateClouds()
 {
     for (int i = 0; i < cloudCount; i++)
@@ -548,6 +560,7 @@ void updateClouds()
     }
 }
 
+// ID: ANI-13
 void updateRain()
 {
     const float spawnW = WIN_W + 150.0f;
@@ -567,6 +580,7 @@ void updateRain()
     }
 }
 
+// ID: ANI-18
 void updateSkyTransition()
 {
     float target = (currentLevel - 1) * 0.5f;

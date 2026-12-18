@@ -25,7 +25,6 @@ static void glowCircle(float cx, float cy, float r, float red, float green, floa
     }
     glEnd();
 
-    glDisable(GL_BLEND);
 }
 
 // dashed rectangle border made from short bresenham lines
@@ -446,7 +445,6 @@ void drawRescuePad()
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glColor4f(0.10f, 0.80f, 0.40f, 0.18f);
     drawRect(x, y, w, h);
-    glDisable(GL_BLEND);
 
     // dashed border
     glPointSize(2.0f);

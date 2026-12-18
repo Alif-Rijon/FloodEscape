@@ -33,7 +33,7 @@ Cloud       clouds[MAX_CLOUDS];              int cloudCount = 0;
 // ---------------- Test helpers (used only in this file) ----------------
 bool devMode = false;          // F1 turns the dev preview on / off
 bool usePlaceholder = false;   // true while levels.cpp is still empty
-bool useFallback = true;       // set to false after Faisal's input, physics and camera are merged
+bool useFallback = false;      // false = Faisal's input, physics and camera are used (they are merged)
 
 
 // =====================================================================

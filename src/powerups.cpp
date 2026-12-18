@@ -132,7 +132,6 @@ void drawPowerUps()
         glColor4f(r, g, b, 0.5f);
         midpointCircle(x, y, 18);
         midpointCircle(x, y, 17);
-        glDisable(GL_BLEND);
 
 
         glColor3f(r, g, b);
@@ -191,7 +190,6 @@ void drawShieldBubble()
     glColor4f(0.6f, 0.9f, 1.0f, 0.9f);
     midpointCircle(cx, cy, r);
 
-    glDisable(GL_BLEND);
 }
 
 // ID: OBJ-34
