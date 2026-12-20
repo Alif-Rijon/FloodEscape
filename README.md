@@ -10,3 +10,9 @@
 | Jannatun Nayma Mim | src/levels.cpp, objects.cpp |
 
 See docs/Group_Work_Guide.pdf for the full plan.
+
+## Build
+
+Code::Blocks: add all files of `src/` and `include/`, add `include` to the compiler search directories, and link `freeglut`, `opengl32`, `glu32`.
+
+Command line: `g++ -Iinclude src/*.cpp -o FloodEscape.exe -lfreeglut -lopengl32 -lglu32`
