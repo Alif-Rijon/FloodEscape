@@ -1,14 +1,8 @@
-/*
- * algorithms.cpp  --  Owner: MD Rijon Sikder
- * The three line / circle drawing algorithms from the CSC 4118 lab handouts,
- * plus two small helpers. Every member draws lines and circles with these.
- */
 #include "common.h"
 #include <algorithm>
 using namespace std;
 
 // ID: ALG-01
-// DDA line: steps = max(|dx|, |dy|), add xInc / yInc every step, round only when plotting.
 void ddaLine(float x1, float y1, float x2, float y2)
 {
     float dx = x2 - x1;
@@ -32,7 +26,6 @@ void ddaLine(float x1, float y1, float x2, float y2)
 }
 
 // ID: ALG-02
-// Bresenham line (all octants): integer error term, no rounding.
 void bresenhamLine(int x1, int y1, int x2, int y2)
 {
     int dx = abs(x2 - x1);
@@ -46,8 +39,8 @@ void bresenhamLine(int x1, int y1, int x2, int y2)
     glBegin(GL_POINTS);
     while (true)
     {
-        glVertex2i(x1, y1);                 // plot the current pixel
-        if (x1 == x2 && y1 == y2) break;    // reached the end point
+        glVertex2i(x1, y1);
+        if (x1 == x2 && y1 == y2) break;
 
         int e2 = 2 * err;
         if (e2 > -dy)
@@ -65,7 +58,6 @@ void bresenhamLine(int x1, int y1, int x2, int y2)
 }
 
 // ID: ALG-03
-// Midpoint circle: start at (0, r), d = 1 - r, E if d < 0 else SE, 8-way symmetry.
 void midpointCircle(int cx, int cy, int r)
 {
     int x = 0;
@@ -87,11 +79,11 @@ void midpointCircle(int cx, int cy, int r)
 
         if (d < 0)
         {
-            d += 2 * x + 3;              // E
+            d += 2 * x + 3;
         }
         else
         {
-            d += 2 * (x - y) + 5;        // SE
+            d += 2 * (x - y) + 5;
             y--;
         }
         x++;
@@ -100,7 +92,6 @@ void midpointCircle(int cx, int cy, int r)
 }
 
 // ID: ALG-04
-// Filled circle: same midpoint steps, but join each symmetric pair with a horizontal line.
 void filledMidpointCircle(int cx, int cy, int r)
 {
     int x = 0;
@@ -130,7 +121,6 @@ void filledMidpointCircle(int cx, int cy, int r)
 }
 
 // ID: ALG-05
-// Filled rectangle, (x, y) = bottom-left corner.
 void drawRect(float x, float y, float w, float h)
 {
     glBegin(GL_QUADS);
@@ -142,7 +132,6 @@ void drawRect(float x, float y, float w, float h)
 }
 
 // ID: ALG-06
-// Bitmap text, e.g. drawText(20, 560, "Score", GLUT_BITMAP_HELVETICA_18);
 void drawText(float x, float y, const char* s, void* font)
 {
     glRasterPos2f(x, y);
@@ -152,7 +141,6 @@ void drawText(float x, float y, const char* s, void* font)
     }
 }
 
-// Helper (no ID): true if box A and box B touch each other (used for collisions).
 bool rectsOverlap(float ax, float ay, float aw, float ah,
                   float bx, float by, float bw, float bh)
 {

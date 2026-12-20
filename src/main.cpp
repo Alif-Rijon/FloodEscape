@@ -1,12 +1,5 @@
-// main.cpp  --  Owner: MD Rijon Sikder (Team Leader)
-// Game loop, scene change and drawing order.
-// It also has two test helpers so every member can run the game alone:
-//   1) a placeholder Level 1 (plain boxes) until levels.cpp is written
-//   2) dev preview: press F1, then move the camera with J / L / I / K
-
 #include "common.h"
 
-// ---------------- Global variables (shared through common.h) ----------------
 int   gameState = STATE_MENU;
 int   currentLevel = 1;
 int   suppliesRequired = 3;
@@ -30,15 +23,10 @@ Obstacle    obstacles[MAX_OBSTACLES];        int obstacleCount = 0;
 RainDrop    raindrops[MAX_RAIN];             int rainCount = 0;
 Cloud       clouds[MAX_CLOUDS];              int cloudCount = 0;
 
-// ---------------- Test helpers (used only in this file) ----------------
-bool devMode = false;          // F1 turns the dev preview on / off
-bool usePlaceholder = false;   // true while levels.cpp is still empty
-bool useFallback = false;      // false = Faisal's input, physics and camera are used (they are merged)
+bool devMode = false;
+bool usePlaceholder = false;
+bool useFallback = false;
 
-
-// =====================================================================
-//  PLACEHOLDER LEVEL (only until Mim writes loadLevel)
-// =====================================================================
 void addPlatform(float x, float y, float w, bool moving, float minX, float maxX)
 {
     platforms[platformCount].x = x;
@@ -74,20 +62,19 @@ void addHazard(float x, float y, float w, float h, int type)
     obstacleCount++;
 }
 
-// Level 1 from the report (Table 1)
 void loadPlaceholderLevel()
 {
-    addPlatform(0,    200, 300, false, 0, 0);          // P1
-    addPlatform(380,  250, 200, false, 0, 0);          // P2
-    addPlatform(660,  310, 180, false, 0, 0);          // P3
-    addPlatform(920,  270, 220, false, 0, 0);          // P4
-    addPlatform(1220, 340, 120, true, 1220, 1400);     // P5 raft
-    addPlatform(1500, 400, 200, false, 0, 0);          // P6
-    addPlatform(1780, 360, 180, false, 0, 0);          // P7
-    addPlatform(2040, 430, 220, false, 0, 0);          // P8
-    addPlatform(2340, 500, 120, true, 2340, 2480);     // P9 raft
-    addPlatform(2600, 550, 200, false, 0, 0);          // P10
-    addPlatform(2900, 600, 240, false, 0, 0);          // P11
+    addPlatform(0,    200, 300, false, 0, 0);
+    addPlatform(380,  250, 200, false, 0, 0);
+    addPlatform(660,  310, 180, false, 0, 0);
+    addPlatform(920,  270, 220, false, 0, 0);
+    addPlatform(1220, 340, 120, true, 1220, 1400);
+    addPlatform(1500, 400, 200, false, 0, 0);
+    addPlatform(1780, 360, 180, false, 0, 0);
+    addPlatform(2040, 430, 220, false, 0, 0);
+    addPlatform(2340, 500, 120, true, 2340, 2480);
+    addPlatform(2600, 550, 200, false, 0, 0);
+    addPlatform(2900, 600, 240, false, 0, 0);
 
     addSupply(440, 250);
     addSupply(980, 270);
@@ -114,7 +101,6 @@ void loadPlaceholderLevel()
     water.speed = 0.15f;
 }
 
-// rafts slide left and right
 void movePlaceholderRafts()
 {
     for (int i = 0; i < platformCount; i++)
@@ -128,7 +114,6 @@ void movePlaceholderRafts()
     }
 }
 
-// plain boxes: grey buildings, gold supplies, red hazards, green rescue zone
 void drawPlaceholderLevel()
 {
     for (int i = 0; i < platformCount; i++)
@@ -169,15 +154,10 @@ void drawPlaceholderLevel()
     bresenhamLine(gx + gw, gy + gh, gx, gy + gh);
     bresenhamLine(gx, gy + gh, gx, gy);
 
-    glColor3f(0.3f, 0.6f, 1.0f);                       // thin water line
+    glColor3f(0.3f, 0.6f, 1.0f);
     ddaLine(camX, water.level, camX + WIN_W, water.level);
 }
 
-
-// =====================================================================
-//  CAMERA VIEWS
-// =====================================================================
-// world view: moves with the camera
 void setWorldView()
 {
     if (useFallback)
@@ -194,7 +174,6 @@ void setWorldView()
     }
 }
 
-// screen view: fixed, for sky, HUD and menus
 void setScreenView()
 {
     if (useFallback)
@@ -219,11 +198,6 @@ void keepCameraInWorld()
     if (camY > WORLD_H - WIN_H) camY = WORLD_H - WIN_H;
 }
 
-
-// =====================================================================
-//  FALLBACKS (only until Faisal's files are merged)
-// =====================================================================
-// stand on a roof when falling onto it
 void fallbackLanding(float oldY)
 {
     for (int i = 0; i < platformCount; i++)
@@ -240,13 +214,11 @@ void fallbackLanding(float oldY)
         }
     }
 
-    // ride the raft
     int s = player.standingOn;
     if (s >= 0 && platforms[s].moving)
         player.x += platforms[s].speed * platforms[s].dir;
 }
 
-// camera follows the player
 void fallbackCamera()
 {
     camX = camX + (player.x - WIN_W / 2 - camX) * 0.1f;
@@ -254,7 +226,6 @@ void fallbackCamera()
     keepCameraInWorld();
 }
 
-// Enter = start / next, P = pause, R = restart, Esc = menu
 void fallbackKeys(unsigned char key)
 {
     if (key == 13)
@@ -280,10 +251,6 @@ void fallbackKeys(unsigned char key)
     }
 }
 
-
-// =====================================================================
-//  DEV PREVIEW (F1)
-// =====================================================================
 void devCameraMove()
 {
     if (keys['j']) camX -= 8;
@@ -313,10 +280,6 @@ void drawDevBar()
              GLUT_BITMAP_HELVETICA_12);
 }
 
-
-// =====================================================================
-//  GAME FLOW
-// =====================================================================
 void initGame()
 {
     for (int i = 0; i < 256; i++)
@@ -333,7 +296,6 @@ void initGame()
     gameState = STATE_MENU;
 }
 
-// start a level again from the beginning
 void resetLevel(int level)
 {
     platformCount = 0;
@@ -344,14 +306,14 @@ void resetLevel(int level)
     water.speed = 0;
     water.wavePhase = 0;
 
-    loadLevel(level);                      // Mim fills the level here
+    loadLevel(level);
 
     usePlaceholder = (platformCount == 0);
     if (usePlaceholder) loadPlaceholderLevel();
 
     player.w = PLAYER_W;
     player.h = PLAYER_H;
-    player.x = platforms[0].x + 40;        // start on the first roof
+    player.x = platforms[0].x + 40;
     player.y = platforms[0].y;
     player.vx = 0;
     player.vy = 0;
@@ -368,7 +330,6 @@ void resetLevel(int level)
 }
 
 // ID: ANI-19
-// change the scene: menu, playing, paused, level complete, game over, victory
 void changeGameState(int s)
 {
     int old = gameState;
@@ -405,12 +366,10 @@ void advanceLevel()
 }
 
 // ID: ANI-20
-// called every 16 ms: update everything, then redraw
 void timerUpdate(int value)
 {
     frameCounter++;
 
-    // sky, rain and waves always move (also behind the menu)
     updateRain();
     updateClouds();
     animateWaves();
@@ -436,7 +395,6 @@ void timerUpdate(int value)
             updateCombo();
         }
 
-        // the flood rises by itself until Munni writes updateWater()
         float before = water.level;
         updateWater();
         if (water.level == before) water.level += water.speed;
@@ -464,11 +422,6 @@ void timerUpdate(int value)
     glutTimerFunc(FRAME_MS, timerUpdate, 0);
 }
 
-
-// =====================================================================
-//  DRAWING
-// =====================================================================
-// drawing order agreed by the group (back to front)
 void drawWorldScene()
 {
     setScreenView();
@@ -549,13 +502,9 @@ void display()
     glutSwapBuffers();
 }
 
-
-// =====================================================================
-//  KEYBOARD (save the key in keys[], then call Faisal's functions)
-// =====================================================================
 void keyPressed(unsigned char key, int x, int y)
 {
-    if (key >= 'A' && key <= 'Z') key = key + 32;     // capital -> small letter
+    if (key >= 'A' && key <= 'Z') key = key + 32;
     keys[key] = true;
 
     if (devMode) devKeys(key);
@@ -573,7 +522,7 @@ void keyReleased(unsigned char key, int x, int y)
 
 void specialPressed(int key, int x, int y)
 {
-    if (key == GLUT_KEY_F1)                            // dev preview on / off
+    if (key == GLUT_KEY_F1)
     {
         devMode = !devMode;
         if (devMode) startNewGame();
@@ -589,14 +538,10 @@ void specialReleased(int key, int x, int y)
     specialKeyUp(key, x, y);
 }
 
-
-// =====================================================================
-//  MAIN
-// =====================================================================
 void init()
 {
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-    glEnable(GL_BLEND);                                 // allows see-through colours (glColor4f)
+    glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
