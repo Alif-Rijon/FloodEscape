@@ -109,7 +109,7 @@ struct PowerUp
     float phase;
 };
 
-// Global variables (created in main.cpp, extern lets every file use them)
+// Global variables
 extern int   gameState;
 extern int   currentLevel;
 extern int   suppliesRequired;

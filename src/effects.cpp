@@ -82,7 +82,7 @@ void spawnParticles(float x, float y, int type, int count)
 
         if (type == PART_SPARKLE)       { p.vx = randomBetween(-2, 2);     p.vy = randomBetween(1, 4); p.life = 30; }
         else if (type == PART_DUST)     { p.vx = randomBetween(-1.5, 1.5); p.vy = randomBetween(0, 1); p.life = 20; }
-        else if (type == PART_SPLASH)   { p.vx = randomBetween(-2, 2);     p.vy = randomBetween(2, 5); p.life = 35; }
+        else if (type == PART_SPLASH)   { p.vx = randomBetween(-2, 2);     p.vy = randomBetween(3, 6); p.life = 45; }
         else                            { p.vx = randomBetween(-3, 3);     p.vy = randomBetween(2, 6); p.life = 60; }
 
         p.maxLife = p.life;
@@ -165,7 +165,7 @@ void drawParticles()
         else if (p.type == PART_SPLASH)
         {
             glColor4f(0.45f, 0.70f, 1.0f, alpha);
-            filledMidpointCircle((int)p.x, (int)p.y, 2);
+            filledMidpointCircle((int)p.x, (int)p.y, 3);
         }
         else
         {

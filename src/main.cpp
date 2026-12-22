@@ -337,7 +337,8 @@ void changeGameState(int s)
 
     bool pausing = (old == STATE_PLAYING && s == STATE_PAUSED) ||
                    (old == STATE_PAUSED && s == STATE_PLAYING);
-    if (!pausing) startFade();
+    bool endScreen = (s == STATE_LEVEL_COMPLETE || s == STATE_GAME_OVER);
+    if (!pausing && !endScreen) startFade();
 
     if (s == STATE_GAME_OVER || s == STATE_VICTORY) submitScore();
 }
@@ -450,7 +451,6 @@ void drawWorldScene()
         drawPlayer();
         drawShieldBubble();
     }
-    drawParticles();
     drawScorePopups();
     drawWater();
     drawWaves();
@@ -493,6 +493,12 @@ void display()
         if (gameState == STATE_LEVEL_COMPLETE) drawLevelComplete();
         if (gameState == STATE_GAME_OVER) drawGameOver();
         if (gameState == STATE_VICTORY) drawVictory();
+
+        setWorldView();
+        glPushMatrix();
+        applyScreenShake();
+        drawParticles();
+        glPopMatrix();
     }
 
     setScreenView();
